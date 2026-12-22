@@ -1,27 +1,25 @@
-# Coffee moisture sensor
+# Precision Capacitive & Coffee Moisture Sensor
 
-**TESA Top Gun Rally 2026 · Team TGR-31 · ESP32, LM393P, C++**
+**TESA Top Gun Rally 2026 (Team TGR-31 · 5-member team) · ESP32, LM393P Comparator, C++, Hardware Calibration**
 
-Our team needed a stable way to measure very small changes in capacitance. My work covered the measurement circuit, firmware timing and calibration.
+For the TESA Top Gun Rally 2026 Track 1 challenge, our team built a circuit and ESP32 measurement system to measure small reference capacitors (**5–20 pF**) accurately against the judges' standard meter and extend the method to estimate coffee bean moisture using parallel copper plates.
 
-## Measuring the charging time
+## My Role in Team TGR-31
 
-I used an LM393P comparator to detect when the capacitor reached a threshold. The ESP32 read the GPIO register directly and counted CPU cycles at 240 MHz. I used a trimmed mean to reduce the effect of outliers and stored calibration values in nonvolatile memory.
+- **Hardware & ESP32 Owner:** Responsible for the entire hardware sensing and ESP32 subsystem—building the `LM393P` + `1 MΩ` RC charging circuit, fabricating the parallel copper-plate sensor fixture, calibrating against reference capacitors using a multimeter and capacitance meter, and testing all firmware iterations (`V4`–`V7` and backup ADC) developed with AI-assisted coding.
 
-## Reducing jitter on the bench
+## Measurement Method (`firmware/`)
 
-Repeated measurements of the same reference capacitor varied. We grounded the unused comparator inputs and added a 0.1 µF decoupling capacitor. The standard deviation fell by about a factor of four.
+- **Primary (`TGR31-V7.ino`):** Charges the unknown capacitor through a `1 MΩ` resistor and uses an `LM393P` comparator to detect the voltage threshold. The ESP32 reads the GPIO register directly (`REG_READ`) with 240 MHz CPU cycle timing (~4.17 ns resolution), applies trimmed-mean filtering, and stores calibration parameters in NVS.
+- **Backup (`TGR31-Backup-ADC.ino`):** Fixed-time ADC sampling fallback (`GPIO 34`) prepared in advance in case the comparator hardware encountered issues during competition.
 
-| Bench measurement | Result |
-| --- | ---: |
-| Reference capacitor range | 5–20 pF |
-| Standard deviation across repeated measurements | 0.027–0.089 pF |
-| Coefficient of variation | 0.17–0.42% |
+## Real-World Debugging Breakthrough: Laptop Adapter Ground Leakage
 
-These results describe the repeatability of the capacitance meter. Measuring moisture in coffee beans introduced a separate challenge.
+1. **Bench Noise Reduction:** Grounding the unused `LM393` comparator pins (pins 5–6) and adding a `0.1 µF` decoupling capacitor reduced measurement scatter (standard deviation) by **~4×**.
+2. **Solving the Calibration Offset Bug:** On our practice workbench, the circuit matched reference values closely—yet when plugged into the judge's computer, the reading dropped to **0**. Investigating the difference between environments revealed **electrical leakage from the laptop's AC power adapter** coupling through USB ground into the high-impedance (`1 MΩ`) sensing node, corrupting our stored calibration baseline. Moving away from the leaky bench and **re-calibrating on laptop battery power (unplugged)** eliminated the ground leakage and brought readings closely in line with the judge's standard meter.
 
-## Moving to the sensor plates
+## Coffee Moisture Calibration Curve (ESP32 + LM393 Board)
 
-With two 5 × 10 cm copper plates, I traced a roughly 1.8–2.0 pF disturbance to 50 Hz interference coupled through the power adapter. I also prepared a backup measurement method that sampled the voltage with the ESP32 ADC after a fixed 30 µs interval.
+![TGR-31 Board V7 Coffee Moisture Calibration Graph](assets/TGR31_Graph_Board_V7.png)
 
-[← All projects](https://github.com/Supharek#selected-projects)
+[← Back to Profile](https://github.com/Supharek)
