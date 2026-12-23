@@ -6,13 +6,12 @@ For the TESA Top Gun Rally 2026 Track 1 challenge, our team built a capacitive c
 
 ## My Role in Team TGR-31
 
-- **Hardware & ESP32 Owner:** Responsible for the sensing circuit and ESP32 subsystem—building the `LM393` + `1 MΩ` RC charging circuit, **assembling the sensor box and soldering the electrical leads to parallel copper plates (1 cm spacing)**, calibrating against reference coffee bean moisture samples, and testing all firmware iterations (`V4`–`V7` and backup ADC) developed with AI-assisted coding.
+- **Hardware & ESP32 Owner:** Responsible for the sensing circuit and ESP32 subsystem—building the `LM393` + `1 MΩ` RC charging circuit, **assembling the sensor box and soldering the electrical leads to parallel copper plates**, calibrating against reference coffee bean moisture samples, and testing the firmware iterations developed with AI-assisted coding.
 
 ## Calibration & Competition Measurement Results (`firmware/`)
 
-- **3-Point Coffee Bean Calibration (`TGR31-V7.ino`):** Calibrated the custom sensor box (empty box `8.30 pF`, 1 cm plate spacing) against 3 reference moisture levels: **7.2%**, **11.2%**, and **14.5%**.
-- **Real Competition Test Comparison:** On live test measurement, the sensor read **6.9%**, closely matching the judges' standard moisture meter readings (**6.6%–7.2%**).
-- **Backup Method (`TGR31-Backup-ADC.ino`):** Prepared a fixed-time ADC sampling fallback (`GPIO 34`) in advance in case the comparator circuit encountered issues during competition.
+- **3-Point Coffee Bean Calibration (`TGR31-V7.ino`):** Calibrated the custom sensor box against 3 reference moisture levels: **7.2%**, **11.2%**, and **14.5%**.
+- **Real Competition Test Comparison:** Achieved **under 5% relative error** on live coffee bean moisture testing compared to the judges' standard moisture meter.
 
 ## Real-World Debugging: Solving Laptop Adapter Calibration Offset
 
